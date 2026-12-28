@@ -44,6 +44,20 @@ describe("Homepage", () => {
     );
   });
 
+  it("should give the browser the same photo order as the HTML", () => {
+    const { result } = JSON.parse(
+      fs.readFileSync(
+        path.join(publicDir, "page-data/index/page-data.json"),
+        "utf8"
+      )
+    );
+    const sources = Array.from(page.querySelectorAll("main .gallery img")).map(
+      (img) => img.getAttribute("src")
+    );
+
+    expect(sources).toEqual(result.pageContext.photos);
+  });
+
   it("should have a title", () => {
     expect(page.title).toBe("Home | David Seow - Software testing");
   });

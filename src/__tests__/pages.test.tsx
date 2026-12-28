@@ -5,12 +5,13 @@ import path from "path";
 
 import IndexPage from "../pages/index";
 import PostsPage from "../pages/posts/index";
+import photos from "../lib/photos";
 
 const photosDir = path.resolve(__dirname, "../../static/photos");
 
 describe("Homepage", () => {
   it("should display every photo in the gallery", () => {
-    const { container } = render(<IndexPage />);
+    const { container } = render(<IndexPage pageContext={{ photos }} />);
     const shown = Array.from(container.querySelectorAll(".gallery img")).map(
       (img) => path.basename(img.getAttribute("src") as string)
     );
@@ -24,7 +25,7 @@ describe("Homepage", () => {
   });
 
   it("should display the navigation", () => {
-    render(<IndexPage />);
+    render(<IndexPage pageContext={{ photos }} />);
 
     expect(screen.getByText("Home")).toHaveAttribute("href", "/");
     expect(screen.getByText("Posts")).toHaveAttribute("href", "/posts");
