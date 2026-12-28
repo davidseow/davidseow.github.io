@@ -3,12 +3,16 @@ import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 
 import "./Gallery.css";
 
+// Matched against the gallery's own width, which is the window width minus the
+// 16px body margin (and minus the sidebar above 1024px).
+const columnsCountBreakPoints = { 334: 1, 734: 2, 884: 3 };
+
 const Gallery = (props) => {
   const { images } = props;
 
   return (
     <ResponsiveMasonry
-      columnsCountBreakPoints={{ 350: 1, 750: 2, 900: 3 }}
+      columnsCountBreakPoints={columnsCountBreakPoints}
       className="galleryContainer"
     >
       <Masonry className="gallery">
