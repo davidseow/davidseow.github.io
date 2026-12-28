@@ -111,3 +111,15 @@ describe("404", () => {
     expect(fs.existsSync(path.join(publicDir, "404.html"))).toBe(true);
   });
 });
+
+describe("Sitemap", () => {
+  it("should be published at the submitted url and include the posts", () => {
+    const read = (file) =>
+      fs.readFileSync(path.join(publicDir, "sitemap", file), "utf8");
+
+    expect(read("sitemap-index.xml")).toContain("/sitemap/sitemap-0.xml");
+    posts.forEach(({ name }) =>
+      expect(read("sitemap-0.xml")).toContain(`/posts/posts/${name}/`)
+    );
+  });
+});
