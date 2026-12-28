@@ -63,7 +63,7 @@
     "typescript": "^7.1.2"
   },
   "overrides": {
-    "@graphql-tools/utils": "^12.1.0",
+    "@graphql-tools/utils": "^13.0.0",
     "@types/jsdom": "^30.0.0",
     "external-editor": {
       "tmp": "^0.2.7"
