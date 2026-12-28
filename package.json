@@ -10,7 +10,7 @@
     "software testing"
   ],
   "engines": {
-    "node": "^22.13.0 || ^24.0.0"
+    "node": "^22.18.0 || ^24.0.0"
   },
   "scripts": {
     "deploy": "gatsby build --prefix-paths && gh-pages -d public",
