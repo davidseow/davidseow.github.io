@@ -1,6 +1,32 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:base"
+  "extends": ["config:recommended"],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Gatsby 5 does not support Node 26",
+      "matchPackageNames": ["node"],
+      "allowedVersions": "<26"
+    },
+    {
+      "description": "gatsby-plugin-mdx 5 only supports @mdx-js/react 2",
+      "matchPackageNames": ["@mdx-js/react"],
+      "allowedVersions": "<3"
+    },
+    {
+      "description": "Overrides that patch Gatsby 5 internals: stay on the release line it was built for",
+      "matchPackageNames": ["cookie"],
+      "allowedVersions": "<1"
+    },
+    {
+      "description": "Overrides that patch Gatsby 5 internals: stay on the release line it was built for",
+      "matchPackageNames": ["path-to-regexp"],
+      "allowedVersions": "<0.2"
+    },
+    {
+      "description": "Overrides that patch Gatsby 5 internals: stay on the release line it was built for",
+      "matchPackageNames": ["immutable"],
+      "allowedVersions": "<4"
+    }
   ]
 }
