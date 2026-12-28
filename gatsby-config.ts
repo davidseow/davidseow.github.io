@@ -1,5 +1,8 @@
 import type { GatsbyConfig } from "gatsby";
 
+// Gatsby inlines GATSBY_* variables into the site code; used by the footer.
+process.env.GATSBY_BUILD_YEAR = String(new Date().getUTCFullYear());
+
 const config: GatsbyConfig = {
   siteMetadata: {
     title: `David Seow - Software testing`,
