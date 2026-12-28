@@ -126,6 +126,16 @@ describe("404", () => {
   });
 });
 
+describe("Footer", () => {
+  it("should show the year the site was built", () => {
+    const { mtime } = fs.statSync(path.join(publicDir, "index.html"));
+
+    expect(loadPage("/").querySelector("footer").textContent).toBe(
+      `© David Seow ${mtime.getUTCFullYear()}`
+    );
+  });
+});
+
 describe("Sitemap", () => {
   it("should be published at the submitted url and include the posts", () => {
     const read = (file) =>
