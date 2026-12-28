@@ -2,6 +2,10 @@ name: Deploy
 on:
   push:
     branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: deploy
 jobs:
   test_and_deploy:
     name: Deploy
@@ -21,8 +25,19 @@ jobs:
           key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}-2
           restore-keys: |
             ${{ runner.os }}-build-${{ env.cache-name }}-2
-      - name: Deploy
-        uses: enriikke/gatsby-gh-pages-action@v2
-        with:
-          access-token: ${{ secrets.ACCESS_TOKEN }}
-          deploy-branch: gh-pages
+      - name: Install dependencies
+        run: npm ci
+      - name: Unit test
+        run: npm run test
+      - name: Build
+        run: npm run build
+      - name: Smoke test the built site
+        run: npm run test:smoke
+      - name: Publish to gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          npx gh-pages --dist public
+          --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          --user "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          --message "Deploy ${GITHUB_SHA}"
