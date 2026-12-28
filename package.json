@@ -22,7 +22,7 @@
     "typecheck": "tsc --noEmit",
     "test:watch": "jest --watch",
     "test": "jest",
-    "test:smoke": "jest --config jest.smoke.config.js",
+    "test:smoke": "jest --config jest.smoke.config.js && node --test smoke/browser.node.js",
     "test:compat": "node --test compat/gatsby.compat.js"
   },
   "dependencies": {
@@ -59,6 +59,7 @@
     "identity-obj-proxy": "^3.0.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
+    "jsdom": "^27.4.0",
     "semver": "^7.8.6",
     "typescript": "^7.1.2"
   },
