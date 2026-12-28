@@ -18,7 +18,8 @@
     "clean": "gatsby clean",
     "typecheck": "tsc --noEmit",
     "test:watch": "jest --watch",
-    "test": "jest"
+    "test": "jest",
+    "test:smoke": "jest --config jest.smoke.config.js"
   },
   "dependencies": {
     "@emotion/react": "^11.9.3",
