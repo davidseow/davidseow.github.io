@@ -5,7 +5,7 @@
   "packageRules": [
     {
       "description": "Gatsby 5 does not support Node 26",
-      "matchPackageNames": ["node"],
+      "matchDepNames": ["node"],
       "allowedVersions": "<26"
     },
     {
