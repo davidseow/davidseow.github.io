@@ -9,12 +9,11 @@ const PostsPage = ({ data }) => {
 
   return (
     <Layout {...posts}>
-      <Seo title="Posts" description="Post listing" />
       {posts.map((post) => {
         return (
           <>
-            <div key={post.slug} className="posts">
-              <Link to={post.slug}>
+            <div key={post.fields.slug} className="posts">
+              <Link to={post.fields.slug}>
                 <h2>{post.frontmatter.title}</h2>
               </Link>
               <small>{post.frontmatter.date}</small>
@@ -28,16 +27,20 @@ const PostsPage = ({ data }) => {
 
 export const pageQuery = graphql`
   {
-    allMdx(sort: { fields: [frontmatter___date], order: DESC }) {
+    allMdx(sort: { frontmatter: { date: DESC } }) {
       nodes {
         frontmatter {
           title
           date(formatString: "D MMMM YYYY")
         }
-        slug
+        fields {
+          slug
+        }
       }
     }
   }
 `;
+
+export const Head = () => <Seo title="Posts" description="Post listing" />;
 
 export default PostsPage;

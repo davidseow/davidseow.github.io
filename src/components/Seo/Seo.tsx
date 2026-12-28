@@ -1,8 +1,11 @@
 import React from "react";
-import { Helmet } from "react-helmet";
 import { useStaticQuery, graphql } from "gatsby";
 
-const SEO = ({ title, description }) => {
+type SeoProps = { title: string; description?: string };
+
+// Render from a page's `Head` export:
+// https://www.gatsbyjs.com/docs/reference/built-in-components/gatsby-head/
+const SEO = ({ title, description }: SeoProps) => {
   const { site } = useStaticQuery(graphql`
     {
       site {
@@ -17,29 +20,14 @@ const SEO = ({ title, description }) => {
   const metaDescription = description || site.siteMetadata.description;
 
   return (
-    <Helmet
-      title={title}
-      htmlAttributes={{ lang: "en" }}
-      titleTemplate={`%s | ${site.siteMetadata.title}`}
-      meta={[
-        {
-          name: "description",
-          content: metaDescription,
-        },
-        {
-          property: "og:title",
-          content: title,
-        },
-        {
-          property: "og:description",
-          content: metaDescription,
-        },
-        {
-          property: "og:type",
-          content: "website",
-        },
-      ]}
-    />
+    <>
+      <html lang="en" />
+      <title>{`${title} | ${site.siteMetadata.title}`}</title>
+      <meta name="description" content={metaDescription} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:type" content="website" />
+    </>
   );
 };
 

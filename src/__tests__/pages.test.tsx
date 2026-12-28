@@ -1,6 +1,5 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import { useStaticQuery } from "gatsby";
 import fs from "fs";
 import path from "path";
 
@@ -8,12 +7,6 @@ import IndexPage from "../pages/index";
 import PostsPage from "../pages/posts/index";
 
 const photosDir = path.resolve(__dirname, "../../static/photos");
-
-beforeEach(() => {
-  (useStaticQuery as jest.Mock).mockReturnValue({
-    site: { siteMetadata: { title: "Site title", description: null } },
-  });
-});
 
 describe("Homepage", () => {
   it("should display every photo in the gallery", () => {
@@ -41,16 +34,15 @@ describe("Homepage", () => {
 describe("Posts page", () => {
   it("should list the title and date of each post", () => {
     const nodes = ["first", "second"].map((name) => ({
-      slug: `posts/${name}`,
       fields: { slug: `posts/${name}` },
       frontmatter: { title: `Title ${name}`, date: `Date ${name}` },
     }));
     render(<PostsPage data={{ allMdx: { nodes } }} />);
 
-    nodes.forEach(({ slug, frontmatter }) => {
+    nodes.forEach(({ fields, frontmatter }) => {
       expect(screen.getByText(frontmatter.title).closest("a")).toHaveAttribute(
         "href",
-        slug
+        fields.slug
       );
       expect(screen.getByText(frontmatter.date)).toBeInTheDocument();
     });

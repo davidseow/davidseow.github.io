@@ -1,19 +1,17 @@
 import * as React from "react";
 import { graphql } from "gatsby";
-import { MDXRenderer } from "gatsby-plugin-mdx";
 
 import Layout from "../../components/Layout/Layout";
 import Seo from "../../components/Seo/Seo";
 
-const PostPage = ({ data }) => {
+const PostPage = ({ data, children }) => {
   const post = data.mdx;
 
   return (
     <Layout>
-      <Seo title={post.frontmatter.title} />
       <article>
         <h1>{post.frontmatter.title}</h1>
-        <MDXRenderer>{post.body}</MDXRenderer>
+        {children}
       </article>
     </Layout>
   );
@@ -25,9 +23,10 @@ export const query = graphql`
       frontmatter {
         title
       }
-      body
     }
   }
 `;
+
+export const Head = ({ data }) => <Seo title={data.mdx.frontmatter.title} />;
 
 export default PostPage;

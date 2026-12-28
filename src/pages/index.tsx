@@ -57,10 +57,11 @@ const shuffled = shuffle(imagesPath);
 const IndexPage = () => {
   return (
     <Layout>
-      <Seo title="Home" description="Home" />
       <Gallery images={shuffled} />
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="Home" description="Home" />;
 
 export default IndexPage;
