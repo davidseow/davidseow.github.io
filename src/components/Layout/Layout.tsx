@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "gatsby";
 
 import "./Layout.css";
-import CurrentYear from "../CurrentYear/CurrentYear";
 import InstagramIcon from "../Icons/Instagram";
 import GithubIcon from "../Icons/Github";
 
@@ -45,9 +44,7 @@ const Layout = ({ children }) => (
     </div>
 
     <footer>
-      <p>
-        &copy; David Seow <CurrentYear />
-      </p>
+      <p>&copy; David Seow 2022</p>
     </footer>
   </>
 );

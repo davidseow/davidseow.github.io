@@ -1,6 +1,5 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import { useStaticQuery } from "gatsby";
 import fs from "fs";
 import path from "path";
 
@@ -9,12 +8,6 @@ import PostsPage from "../pages/posts/index";
 import photos from "../lib/photos";
 
 const photosDir = path.resolve(__dirname, "../../static/photos");
-
-beforeEach(() => {
-  (useStaticQuery as jest.Mock).mockReturnValue({
-    site: { buildTime: "2026" },
-  });
-});
 
 describe("Homepage", () => {
   it("should display every photo in the gallery", () => {
